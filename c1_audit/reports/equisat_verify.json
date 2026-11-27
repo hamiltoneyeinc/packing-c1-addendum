@@ -1,0 +1,70 @@
+{
+  "b1_to_b6_modelalllits_true": [
+    {
+      "radius": 1,
+      "exact_chi_s2": 3,
+      "nv": 155,
+      "rc": 10,
+      "unsat_cls": 0,
+      "verified": true,
+      "msg": "VALID tri2q coloring (7 verts, k=3)"
+    },
+    {
+      "radius": 2,
+      "exact_chi_s2": 6,
+      "nv": 824,
+      "rc": 10,
+      "unsat_cls": 0,
+      "verified": true,
+      "msg": "VALID tri2q coloring (19 verts, k=6)"
+    },
+    {
+      "radius": 3,
+      "exact_chi_s2": 8,
+      "nv": 1789,
+      "rc": 10,
+      "unsat_cls": 0,
+      "verified": true,
+      "msg": "VALID tri2q coloring (37 verts, k=8)"
+    },
+    {
+      "radius": 4,
+      "exact_chi_s2": 9,
+      "nv": 2652,
+      "rc": 10,
+      "unsat_cls": 0,
+      "verified": true,
+      "msg": "VALID tri2q coloring (61 verts, k=9)"
+    },
+    {
+      "radius": 5,
+      "exact_chi_s2": 10,
+      "nv": 3587,
+      "rc": 10,
+      "unsat_cls": 0,
+      "verified": true,
+      "msg": "VALID tri2q coloring (91 verts, k=10)"
+    },
+    {
+      "radius": 6,
+      "exact_chi_s2": 11,
+      "nv": 5338,
+      "rc": 10,
+      "unsat_cls": 0,
+      "verified": true,
+      "msg": "VALID tri2q coloring (127 verts, k=11)"
+    }
+  ],
+  "cadical_310_omitted_bve_check": {
+    "cnf_vars": 3587,
+    "default_lits_printed": 2509,
+    "modelalllits_true_lits_printed": 3587,
+    "omitted_count": 1078,
+    "var4_default": 0,
+    "var4_full": -1,
+    "var64_default": 0,
+    "var64_full": 1,
+    "default_unsat_if_missing_false": 67,
+    "default_unsat_if_missing_true": 1522
+  }
+}

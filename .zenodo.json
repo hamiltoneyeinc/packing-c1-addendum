@@ -1,0 +1,26 @@
+{
+  "title": "Triangular-Grid Packing Coloring v1.1.0 Symmetry-Free Audit Addendum",
+  "upload_type": "dataset",
+  "description": "Symmetry-free, dominance-free cake_lpr cube-and-conquer proof of B5(k=9) (72/72 leaves + cover), wrong-origin-pin spurious-UNSAT negative controls on B2-B4, and 100% clause provenance for B7(k=11), with deterministic replay script and technical addendum PDF.",
+  "creators": [
+    {
+      "name": "Hamilton, Christopher",
+      "affiliation": "Independent Researcher"
+    }
+  ],
+  "license": "cc-by-4.0",
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.24570796",
+      "relation": "isSupplementTo",
+      "scheme": "doi"
+    }
+  ],
+  "keywords": [
+    "packing coloring",
+    "triangular lattice",
+    "cake_lpr",
+    "LRAT",
+    "symmetry breaking"
+  ]
+}

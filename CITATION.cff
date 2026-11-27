@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use this symmetry-free proof addendum or replay script, please cite this release."
+title: "Triangular-Grid Packing Coloring v1.1.0 Symmetry-Free Audit Addendum"
+authors:
+  - family-names: Hamilton
+    given-names: Christopher
+    email: christopherhamiltonresearch@gmail.com
+date-released: 2026-11-27
+version: "1.1.0"
+license: MIT
+license-url: "https://opensource.org/licenses/MIT"

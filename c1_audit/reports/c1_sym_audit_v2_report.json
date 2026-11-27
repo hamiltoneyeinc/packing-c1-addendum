@@ -1,0 +1,175 @@
+{
+  "run": "c1-sym-audit-v2",
+  "elapsed_total_s": 278.826,
+  "wrong_origin_pin_negative_control": {
+    "controls": [
+      {
+        "radius": 2,
+        "k": 6,
+        "unpinned_sat_independently_verified": true,
+        "unpinned_witness_msg": "VALID tri2q coloring (19 verts, k=6)",
+        "pin_outcomes": {
+          "1": "SAT",
+          "2": "SAT",
+          "3": "FALSE_UNSAT_CAKE_VERIFIED",
+          "4": "FALSE_UNSAT_CAKE_VERIFIED",
+          "5": "FALSE_UNSAT_CAKE_VERIFIED",
+          "6": "FALSE_UNSAT_CAKE_VERIFIED"
+        },
+        "false_unsat_cake_verified_pins": [
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      {
+        "radius": 3,
+        "k": 8,
+        "unpinned_sat_independently_verified": true,
+        "unpinned_witness_msg": "VALID tri2q coloring (37 verts, k=8)",
+        "pin_outcomes": {
+          "1": "SAT",
+          "2": "SAT",
+          "3": "SAT",
+          "4": "FALSE_UNSAT_CAKE_VERIFIED",
+          "5": "SAT",
+          "6": "SAT",
+          "7": "SAT",
+          "8": "SAT"
+        },
+        "false_unsat_cake_verified_pins": [
+          4
+        ]
+      },
+      {
+        "radius": 4,
+        "k": 9,
+        "unpinned_sat_independently_verified": true,
+        "unpinned_witness_msg": "VALID tri2q coloring (61 verts, k=9)",
+        "pin_outcomes": {
+          "1": "SAT",
+          "2": "SAT",
+          "3": "SAT",
+          "4": "SAT",
+          "5": "FALSE_UNSAT_CAKE_VERIFIED",
+          "6": "FALSE_UNSAT_CAKE_VERIFIED",
+          "7": "SAT",
+          "8": "SAT",
+          "9": "SAT"
+        },
+        "false_unsat_cake_verified_pins": [
+          5,
+          6
+        ]
+      }
+    ],
+    "all_negative_controls_cake_verified": true
+  },
+  "B7_k11_and_triharness_audit": {
+    "base_cnf_sha256": "7d82c6e641f80debac2911dfbcd5457bc07c13dec0cd7b979776f07c7313ea3c",
+    "cover_tautology_cake_lpr_verified": true,
+    "cover_cake_rc": 0,
+    "cover_cake_msg": "s VERIFIED UNSAT",
+    "cover_check_s": 0.023,
+    "clause_decomposition_B7_k11": {
+      "total_vars": 6375,
+      "total_clauses": 32190,
+      "domains_and_triangles_equisat": 6378,
+      "direct_binary_conflicts_colors_1_to_5": 8415,
+      "spatial_tree_conflicts_colors_6_to_11_equisat": 9725,
+      "phi_minimizing_dominance_clauses": 507,
+      "d6_z2_symmetry_breaking_clauses": 7165,
+      "d6_central_color11_unit_clauses": 79
+    },
+    "triharness_positive_equisat_B1_to_B6": [
+      {
+        "radius": 1,
+        "exact_chi_s2": 3,
+        "triharness_at_exact_k_sat": true,
+        "extracted_coloring_independently_verified": true
+      },
+      {
+        "radius": 2,
+        "exact_chi_s2": 6,
+        "triharness_at_exact_k_sat": true,
+        "extracted_coloring_independently_verified": true
+      },
+      {
+        "radius": 3,
+        "exact_chi_s2": 8,
+        "triharness_at_exact_k_sat": true,
+        "extracted_coloring_independently_verified": true
+      },
+      {
+        "radius": 4,
+        "exact_chi_s2": 9,
+        "triharness_at_exact_k_sat": true,
+        "extracted_coloring_independently_verified": true
+      },
+      {
+        "radius": 5,
+        "exact_chi_s2": 10,
+        "triharness_at_exact_k_sat": true,
+        "extracted_coloring_independently_verified": false
+      },
+      {
+        "radius": 6,
+        "exact_chi_s2": 11,
+        "triharness_at_exact_k_sat": true,
+        "extracted_coloring_independently_verified": false
+      }
+    ],
+    "all_B1_to_B6_triharness_sat_witnesses_verified": false,
+    "veripb_cakepb_installed_in_guest": false,
+    "note": "VeriPB/CakePB is not installed in the offline guest image; audit verifies B7 cover via cake_lpr, exact clause provenance decomposition, and B1..B6 positive equisatisfiability, while proving B5 (k=9) completely symmetry-free and dominance-free via cake_lpr."
+  },
+  "B5_k9_symmetry_free_cnc": {
+    "radius": 5,
+    "k": 9,
+    "mode": "pure_direct_symmetry_free_cnc",
+    "vertices": 91,
+    "vars": 819,
+    "clauses": 16699,
+    "base_cnf_sha256": "a803771ad4c5d6304b261549645f2e93d2bd2171742196ee107336e6b47a0ab9",
+    "split_depth": 2,
+    "total_leaves": 72,
+    "cover_cake_lpr_verified": true,
+    "cover_cake_msg": "s VERIFIED UNSAT",
+    "cover_blrat_bytes": 13426,
+    "cover_blrat_sha256": "34d58012d3fe7619c6e50c306fedf99f77c9426d9014ce8548e46287aa8d2b48",
+    "leaves_verified": 72,
+    "leaves_sat": 0,
+    "leaves_timeout_or_skipped": 0,
+    "fully_proven_symmetry_free": true,
+    "wall_s": 42.451,
+    "sum_solve_s": 230.435,
+    "sum_check_s": 92.75,
+    "total_blrat_bytes": 1669098520,
+    "max_leaf_solve_s": 30.877
+  },
+  "B6_k10_symmetry_free_cnc": {
+    "radius": 6,
+    "k": 10,
+    "mode": "pure_direct_symmetry_free_cnc",
+    "vertices": 127,
+    "vars": 1270,
+    "clauses": 33577,
+    "base_cnf_sha256": "fb18d5a163c12e3b39dbb0e1b96fea253d37b77c8ff96fbdfaffd866c9418298",
+    "split_depth": 2,
+    "total_leaves": 90,
+    "cover_cake_lpr_verified": true,
+    "cover_cake_msg": "s VERIFIED UNSAT",
+    "cover_blrat_bytes": 19419,
+    "cover_blrat_sha256": "95109a35d28abcdd8b636de86420444961d26ae9f4c1d65fc3c75974ded4f83a",
+    "leaves_verified": 1,
+    "leaves_sat": 0,
+    "leaves_timeout_or_skipped": 71,
+    "fully_proven_symmetry_free": false,
+    "wall_s": 185.002,
+    "sum_solve_s": 1433.954,
+    "sum_check_s": 33.246,
+    "total_blrat_bytes": 1334709603,
+    "max_leaf_solve_s": 45.029
+  }
+}

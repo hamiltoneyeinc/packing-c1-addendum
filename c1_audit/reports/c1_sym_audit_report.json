@@ -1,0 +1,122 @@
+{
+  "run": "c1-sym-audit",
+  "elapsed_total_s": 386.147,
+  "B5_k9_symmetry_free": {
+    "radius": 5,
+    "k": 9,
+    "mode": "pure_direct_symmetry_free",
+    "vertices": 91,
+    "vars": 819,
+    "clauses": 16699,
+    "cnf_sha256": "a803771ad4c5d6304b261549645f2e93d2bd2171742196ee107336e6b47a0ab9",
+    "cadical_rc": -1,
+    "solve_s": 120.003,
+    "status": "TIMEOUT_OR_OTHER"
+  },
+  "B6_k10_symmetry_free": {
+    "radius": 6,
+    "k": 10,
+    "mode": "pure_direct_symmetry_free",
+    "vertices": 127,
+    "vars": 1270,
+    "clauses": 33577,
+    "cnf_sha256": "fb18d5a163c12e3b39dbb0e1b96fea253d37b77c8ff96fbdfaffd866c9418298",
+    "cadical_rc": -1,
+    "solve_s": 240.004,
+    "status": "TIMEOUT_OR_OTHER"
+  },
+  "wrong_origin_pin_negative_control": {
+    "controls": [
+      {
+        "radius": 2,
+        "k": 6,
+        "unpinned_sat": true,
+        "pin_outcomes": {
+          "1": "SAT",
+          "2": "SAT",
+          "3": "UNSAT",
+          "4": "UNSAT",
+          "5": "UNSAT",
+          "6": "UNSAT"
+        },
+        "false_unsat_origin_pins": [
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      {
+        "radius": 3,
+        "k": 8,
+        "unpinned_sat": true,
+        "pin_outcomes": {
+          "1": "SAT",
+          "2": "SAT",
+          "3": "SAT",
+          "4": "UNSAT",
+          "5": "SAT",
+          "6": "SAT",
+          "7": "SAT",
+          "8": "SAT"
+        },
+        "false_unsat_origin_pins": [
+          4
+        ]
+      },
+      {
+        "radius": 4,
+        "k": 9,
+        "unpinned_sat": true,
+        "pin_outcomes": {
+          "1": "SAT",
+          "2": "SAT",
+          "3": "SAT",
+          "4": "SAT",
+          "5": "UNSAT",
+          "6": "UNSAT",
+          "7": "SAT",
+          "8": "SAT",
+          "9": "SAT"
+        },
+        "false_unsat_origin_pins": [
+          5,
+          6
+        ]
+      }
+    ],
+    "negative_control_demonstrated": true
+  },
+  "B7_k11_structural_audit": {
+    "base_cnf_sha256": "7d82c6e641f80debac2911dfbcd5457bc07c13dec0cd7b979776f07c7313ea3c",
+    "cover_tautology_cake_lpr_verified": false,
+    "cover_check_s": 0.068,
+    "pure_direct_B7_k11": {
+      "vertices": 169,
+      "vars": 1859,
+      "clauses": 61624
+    },
+    "base_B7_k11_unpinned": {
+      "vars": 6375,
+      "clauses": 32190,
+      "unit_clauses_count": 79,
+      "unit_clauses_sample": [
+        -33,
+        -44,
+        -55,
+        -66,
+        -77,
+        -110,
+        -121,
+        -132,
+        -143,
+        -154
+      ]
+    },
+    "pure_direct_clauses_missing_from_base": 57281,
+    "extra_clauses_in_base_vs_pure_direct": 27842,
+    "is_pure_direct_exact": false,
+    "symmetry_or_dominance_present": true,
+    "veripb_cakepb_installed_in_guest": false
+  }
+}
