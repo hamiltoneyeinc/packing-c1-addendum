@@ -97,7 +97,8 @@ def solve_and_verify_leaf(
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--cover-only", action="store_true", help="Verify hashes and cover tautology only.")
+    ap.add_argument("--cover-only", action="store_true", help="Verify hashes, cubes, and cover tautology with cake_lpr (fails closed if cake_lpr missing).")
+    ap.add_argument("--hashes-only", action="store_true", help="Verify pinned SHA-256 hashes and 72-cube extraction only (skips cake_lpr replay).")
     ap.add_argument("--full", action="store_true", help="Regenerate and verify all 72/72 B5 leaves with CaDiCaL + cake_lpr.")
     ap.add_argument("--jobs", type=int, default=4)
     ap.add_argument("--cadical", default=shutil.which("cadical") or "cadical")
@@ -121,24 +122,39 @@ def main() -> int:
     cubes = parse_cover_cubes(cover_cnf, nclauses)
     print(f"COVER CUBES OK: extracted {len(cubes)}/72 disjoint center-pair cubes.")
 
-    if shutil.which(args.cake_lpr):
-        run_cake_lpr(args.cake_lpr, cover_cnf, cover_blrat)
+    if args.hashes_only and not args.cover_only and not args.full:
+        print("HASHES_AND_CUBES_ONLY_OK (cake_lpr replay skipped by --hashes-only).")
+        return 0
+
+    cake_resolved = shutil.which(args.cake_lpr)
+    if cake_resolved:
+        run_cake_lpr(cake_resolved, cover_cnf, cover_blrat)
         print("COVER PROOF OK: cake_lpr returned s VERIFIED UNSAT.")
     else:
-        print("NOTE: cake_lpr not found in PATH; install cake_lpr to replay binary LRAT proofs.")
-        if args.full:
-            return 2
+        print(
+            f"ERROR: cake_lpr binary not found ({args.cake_lpr!r}). "
+            "Install cake_lpr (https://github.com/tanyongkiam/cake_lpr) and pass --cake-lpr /path/to/cake_lpr, "
+            "or pass --hashes-only to check SHA-256 hashes and cubes without proof replay.",
+            file=sys.stderr,
+        )
+        return 2
 
     if not args.full:
         return 0
 
-    if not shutil.which(args.cadical):
-        raise SystemExit("ERROR: cadical not found in PATH for --full 72-leaf replay.")
+    cadical_resolved = shutil.which(args.cadical)
+    if not cadical_resolved:
+        print(
+            f"ERROR: cadical binary not found ({args.cadical!r}). "
+            "Install CaDiCaL (https://github.com/arminbiere/cadical) and pass --cadical /path/to/cadical.",
+            file=sys.stderr,
+        )
+        return 2
     base_body = "\n".join(raw_direct[1:])
     total_bytes = 0
     with concurrent.futures.ThreadPoolExecutor(max_workers=args.jobs) as pool:
         futs = [
-            pool.submit(solve_and_verify_leaf, i, c, (nvars, nclauses), base_body, args.cadical, args.cake_lpr)
+            pool.submit(solve_and_verify_leaf, i, c, (nvars, nclauses), base_body, cadical_resolved, cake_resolved)
             for i, c in enumerate(cubes)
         ]
         for f in concurrent.futures.as_completed(futs):

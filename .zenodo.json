@@ -1,23 +1,30 @@
 {
-  "title": "Triangular-Grid Packing Coloring v1.1.0 Symmetry-Free Audit Addendum",
-  "upload_type": "dataset",
-  "description": "Symmetry-free, dominance-free cake_lpr cube-and-conquer proof of B5(k=9) (72/72 leaves + cover), wrong-origin-pin spurious-UNSAT negative controls on B2-B4, and 100% clause provenance for B7(k=11), with deterministic replay script and technical addendum PDF.",
+  "title": "Triangular-Grid Packing Coloring v1.1.1 Symmetry-Free Audit Addendum",
+  "upload_type": "software",
+  "version": "1.1.1",
+  "description": "Symmetry-free, dominance-free cake_lpr cube-and-conquer proof of B5(k=9) for 2-quasi-packing colorings S_2=(1,1,2,3,4,...) (72/72 leaves + cover), archived wrong-origin-pin spurious-UNSAT negative controls on B2-B4, and 100% clause provenance for B7(k=11), with deterministic replay script and technical addendum PDF supplementing 10.5281/zenodo.24570796. Code: MIT; proofs, JSON reports, and manuscript: CC-BY-4.0.",
   "creators": [
     {
       "name": "Hamilton, Christopher",
       "affiliation": "Independent Researcher"
     }
   ],
-  "license": "cc-by-4.0",
+  "license": "mit",
   "related_identifiers": [
     {
       "identifier": "10.5281/zenodo.24570796",
       "relation": "isSupplementTo",
       "scheme": "doi"
+    },
+    {
+      "identifier": "https://github.com/hamiltoneyeinc/packing-c1-addendum/tree/v1.1.1",
+      "relation": "isSupplementTo",
+      "scheme": "url"
     }
   ],
   "keywords": [
     "packing coloring",
+    "2-quasi-packing",
     "triangular lattice",
     "cake_lpr",
     "LRAT",

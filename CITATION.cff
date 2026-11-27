@@ -1,11 +1,24 @@
 cff-version: 1.2.0
+type: software
 message: "If you use this symmetry-free proof addendum or replay script, please cite this release."
-title: "Triangular-Grid Packing Coloring v1.1.0 Symmetry-Free Audit Addendum"
+title: "Triangular-Grid Packing Coloring v1.1.1 Symmetry-Free Audit Addendum"
 authors:
   - family-names: Hamilton
     given-names: Christopher
     email: christopherhamiltonresearch@gmail.com
+    affiliation: "Independent Researcher"
 date-released: 2026-11-27
-version: "1.1.0"
+version: "1.1.1"
+doi: "10.5281/zenodo.24596308"
+repository-code: "https://github.com/hamiltoneyeinc/packing-c1-addendum"
+url: "https://doi.org/10.5281/zenodo.24596308"
 license: MIT
 license-url: "https://opensource.org/licenses/MIT"
+abstract: "Symmetry-free 72-leaf cake_lpr proof of B5(k=9) for 2-quasi-packing colorings S_2=(1,1,2,3,4,...), wrong-origin-pin negative controls, and clause-provenance audit supplementing triangular-grid-packing-certs v1.0.0 (10.5281/zenodo.24570796)."
+keywords:
+  - packing coloring
+  - 2-quasi-packing
+  - triangular lattice
+  - cake_lpr
+  - LRAT
+  - SAT solving
