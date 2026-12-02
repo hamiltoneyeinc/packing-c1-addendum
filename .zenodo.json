@@ -1,8 +1,9 @@
 {
   "title": "Triangular-Grid Packing Coloring v1.1.1 Symmetry-Free Audit Addendum",
   "upload_type": "software",
-  "version": "1.1.1",
-  "description": "Symmetry-free, dominance-free cake_lpr cube-and-conquer proof of B5(k=9) for 2-quasi-packing colorings S_2=(1,1,2,3,4,...) (72/72 leaves + cover), archived wrong-origin-pin spurious-UNSAT negative controls on B2-B4, and 100% clause provenance for B7(k=11), with deterministic replay script and technical addendum PDF supplementing 10.5281/zenodo.24570796. Code: MIT; proofs, JSON reports, and manuscript: CC-BY-4.0.",
+  "version": "1.2.0",
+  "publication_date": "2026-11-30",
+  "description": "Standalone Lean 4 (v4.33.1, zero Mathlib, zero sorry, zero native_decide, standard axioms only; 10 audited theorems) kernel proofs of exact byte-for-byte B5(k=9) direct CNF soundness (b5_k9_direct_sound), cover tautology unsatisfiability (b5_k9_cover_tautology_unsat), and cube-and-conquer split soundness (cover_split_unsat_sound, b5_k9_no_coloring_of_leaves), paired with symmetry-free 72/72 cake_lpr leaf proofs, wrong-origin-pin negative controls on B2-B4, and clause provenance for B7(k=11), supplementing 10.5281/zenodo.24570796. Code/Lean: MIT; proofs, JSON reports, and manuscript: CC-BY-4.0.",
   "creators": [
     {
       "name": "Hamilton, Christopher",
@@ -17,7 +18,7 @@
       "scheme": "doi"
     },
     {
-      "identifier": "https://github.com/hamiltoneyeinc/packing-c1-addendum/tree/v1.1.1",
+      "identifier": "https://github.com/hamiltoneyeinc/packing-c1-addendum/tree/v1.2.0",
       "relation": "isSupplementTo",
       "scheme": "url"
     }

@@ -7,8 +7,8 @@ authors:
     given-names: Christopher
     email: christopherhamiltonresearch@gmail.com
     affiliation: "Independent Researcher"
-date-released: 2026-11-27
-version: "1.1.1"
+date-released: 2026-11-30
+version: "1.2.0"
 doi: "10.5281/zenodo.24596308"
 repository-code: "https://github.com/hamiltoneyeinc/packing-c1-addendum"
 url: "https://doi.org/10.5281/zenodo.24596308"

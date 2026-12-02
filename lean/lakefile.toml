@@ -1,0 +1,6 @@
+name = "PackingC1Certs"
+version = "1.2.0"
+defaultTargets = ["PackingC1Certs"]
+
+[[lean_lib]]
+name = "PackingC1Certs"

@@ -1,0 +1,12 @@
+import PackingC1Certs
+
+#print axioms PackingC1Certs.mem_intRange
+#print axioms PackingC1Certs.mem_triBall
+#print axioms PackingC1Certs.validBallColoring_satisfies_cnf
+#print axioms PackingC1Certs.directCNF_colorClause
+#print axioms PackingC1Certs.directCNF_distanceClause
+#print axioms PackingC1Certs.cover_split_unsat_sound
+#print axioms PackingC1Certs.b5_k9_direct_sound
+#print axioms PackingC1Certs.b5_k9_cover_tautology_unsat
+#print axioms PackingC1Certs.b5_k9_direct_unsat_of_leaves
+#print axioms PackingC1Certs.b5_k9_no_coloring_of_leaves

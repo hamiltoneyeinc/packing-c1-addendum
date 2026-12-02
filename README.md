@@ -19,6 +19,19 @@ For the **2-quasi-packing sequence** $S_2 = (1, 1, 2, 3, 4, \dots)$ — that is,
 4. **SAT Witness Interoperability Footnote (`CaDiCaL 3.1.0`):**
    - On `B5 (k=10)` (`3,587` variables, all appearing in input clauses), `CaDiCaL 3.1.0` with default `--modelalllits=false` emitted `2,509/3,587` literals (omitting `1,078` BVE-eliminated variables). Passing `--modelalllits=true` (or `--elim=false`) restored all `3,587` literals with `0` unsatisfied clauses. This affects SAT CLI witness printing only and has zero effect on UNSAT LRAT/`cake_lpr` proof soundness.
 
+## Lean 4 Kernel Verification (`v1.2.0`, Zero Mathlib)
+
+The standalone pure Lean 4 (`v4.33.1`, `Init` + `Std` only — zero Mathlib, zero `sorry`, zero `native_decide`, standard axioms only; **10 audited theorems** recorded in [`lean/AXIOM_AUDIT.txt`](lean/AXIOM_AUDIT.txt)) package in [`lean/`](lean/) proves:
+- `b5_k9_direct_sound`: exact soundness of the 91-vertex, 819-variable, 16,699-clause pure direct CNF (`c1_audit/proofs/C1_B5_k9_pure_direct.cnf`, verified byte-for-byte against the archive);
+- `b5_k9_cover_tautology_unsat`: direct Lean 4 kernel proof of the 72-clause center-pair cover tautology (`C1_B5_k9_pure_cover.cnf`);
+- `cover_split_unsat_sound`, `b5_k9_direct_unsat_of_leaves`, and `b5_k9_no_coloring_of_leaves`: formal cube-and-conquer soundness reducing non-existence of any valid 9-coloring of $B_5^{\mathcal{T}}(0)$ to the 72 `cake_lpr`-verified leaf refutations.
+
+```bash
+cd lean
+lake build
+lake env lean AxiomAudit.lean
+```
+
 ## Reproducing the $B_5(k=9)$ Cover & All 72 Leaves (Python `3.10+`)
 
 Requires [`cake_lpr`](https://github.com/tanyongkiam/cake_lpr) for `--cover-only`, plus [`CaDiCaL`](https://github.com/arminbiere/cadical) for `--full`. Both `--cover-only` and `--full` fail closed (exit code `2`) if `cake_lpr` is missing.
