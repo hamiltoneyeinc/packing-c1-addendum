@@ -1,6 +1,6 @@
 # Triangular-Grid Packing Coloring — `v1.1.1` Symmetry-Free Audit Addendum (`packing-c1-addendum`)
 
-[![Zenodo DOI](https://img.shields.io/badge/Zenodo-10.5281%2Fzenodo.24596308-blue.svg)](https://doi.org/10.5281/zenodo.24596308)
+[![Zenodo DOI](https://img.shields.io/badge/Zenodo-10.5281%2Fzenodo.24596307-blue.svg)](https://doi.org/10.5281/zenodo.24596307)
 
 Soundness and clause-provenance addendum (`v1.1.1`) supplementing [`triangular-grid-packing-certs` (`v1.0.0`)](https://github.com/hamiltoneyeinc/triangular-grid-packing-certs) (Zenodo [`10.5281/zenodo.24570796`](https://doi.org/10.5281/zenodo.24570796)).
 
@@ -52,7 +52,7 @@ python3 c1_audit/reproduce_b5_72leaves.py --full --jobs 4 --cadical /path/to/cad
 
 ## Paper, Archive, Licenses & Contact
 - Technical addendum PDF: `paper/c1_addendum.pdf`.
-- Permanent Zenodo archive: [`10.5281/zenodo.24596308`](https://doi.org/10.5281/zenodo.24596308) (supplementing [`10.5281/zenodo.24570796`](https://doi.org/10.5281/zenodo.24570796)).
+- Permanent Zenodo archive: [`10.5281/zenodo.24596307`](https://doi.org/10.5281/zenodo.24596307) (supplementing [`10.5281/zenodo.24570796`](https://doi.org/10.5281/zenodo.24570796)).
 - Code (`c1_audit/reproduce_b5_72leaves.py`): **MIT License** (`LICENSE`).
 - Proofs, JSON reports, and manuscript: **CC-BY-4.0** (`LICENSE-DATA`).
 - Contact: Christopher Hamilton (`christopherhamiltonresearch@gmail.com`).
