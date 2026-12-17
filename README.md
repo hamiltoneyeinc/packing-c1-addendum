@@ -3,7 +3,7 @@
 **Author:** Christopher Hamilton (Independent Researcher, ORCID [0009-0007-5367-8615](https://orcid.org/0009-0007-5367-8615))  
 **Contact:** `christopherhamiltonresearch@gmail.com`  
 **Zenodo DOI (`v1.3.0`):** [`10.5281/zenodo.25334758`](https://doi.org/10.5281/zenodo.25334758) (Concept DOI: [`10.5281/zenodo.24596307`](https://doi.org/10.5281/zenodo.24596307); previous `v1.2.0`: [`10.5281/zenodo.24755032`](https://doi.org/10.5281/zenodo.24755032))  
-**Preprint PDF (11 pages, v1.3.0):** [`paper/c1_addendum.pdf`](paper/c1_addendum.pdf) (SHA-256 `e560cad16348d677b3928fb099f2d998c090f8dafa285b8fa3e1dbaf2e289b13`; [LaTeX source](paper/c1_addendum.tex), [bibliography](paper/references.bib), [figure script](paper/make_figures.py))  
+**Preprint PDF (11 pages, v1.3.0):** [`paper/c1_addendum.pdf`](paper/c1_addendum.pdf) (SHA-256 `6219cb78050c15458ae762846550c8461a1336bbde3c80bf513f81f0774073bb`; [LaTeX source](paper/c1_addendum.tex), [bibliography](paper/references.bib), [figure script](paper/make_figures.py))  
 **Parent Release:** [`triangular-grid-packing-certs`](https://github.com/hamiltoneyeinc/triangular-grid-packing-certs) (Concept DOI [`10.5281/zenodo.24570795`](https://doi.org/10.5281/zenodo.24570795))
 
 ## Abstract
@@ -27,7 +27,7 @@ An S_2-packing coloring of the triangular lattice requires distinct vertices of 
 ## Lean 4 Kernel Verification (Zero Mathlib)
 
 The standalone pure Lean 4 (`v4.33.1`, `Init` + `Std` only, zero Mathlib, zero `sorry`, zero `native_decide`, standard axioms `[propext, Quot.sound]` plus `Classical.choice` on 3 theorems; **10 audited theorems** recorded in [`lean/AXIOM_AUDIT.txt`](lean/AXIOM_AUDIT.txt)) package in [`lean/`](lean/) proves:
-- `b5_k9_direct_sound`: exact soundness of the 91-vertex, 819-variable, 16,699-clause pure direct CNF (`c1_audit/proofs/C1_B5_k9_pure_direct.cnf`; `paper/make_figures.py` confirms byte-for-byte agreement with the Lean definition);
+- `b5_k9_direct_sound`: exact soundness of the 91-vertex, 819-variable, 16,699-clause pure direct CNF (`c1_audit/proofs/C1_B5_k9_pure_direct.cnf`; `paper/make_figures.py` compares its standalone Python transcription of the Lean formula definition byte-for-byte against the archived DIMACS files, while agreement between that transcription and the Lean definition remains a separate assumption);
 - `b5_k9_cover_tautology_unsat`: direct Lean 4 kernel proof of the 72-clause center-pair cover tautology (`C1_B5_k9_pure_cover.cnf`);
 - `cover_split_unsat_sound`, `b5_k9_direct_unsat_of_leaves`, and `b5_k9_no_coloring_of_leaves`: formal cube-and-conquer soundness reducing non-existence of any valid 9-coloring of $B_5^{\mathcal{T}}(0)$ to the 72 `cake_lpr`-verified leaf refutations.
 
@@ -74,7 +74,7 @@ python3 paper/make_figures.py
 ```bibtex
 @software{hamilton2026packingc1,
   author  = {Hamilton, Christopher},
-  title   = {Symmetry-Free Verification of B_5(k=9), Wrong-Origin Negative Controls, and Clause Provenance for Triangular-Grid Packing Lower Bounds},
+  title   = {Symmetry-Free Verification of {$B_5(k=9)$}, Wrong-Origin Negative Controls, and Clause Provenance for Triangular-Grid Packing Lower Bounds},
   year    = {2026},
   version = {1.3.0},
   doi     = {10.5281/zenodo.25334758},

@@ -369,7 +369,7 @@ Item & Location & How to check it \\
 $B_5$ direct formula, cover formula, cover proof & Bundled & Digests in step 1, proof in step 2 \\
 72 case proofs for $B_5$ & Not bundled & Step 3 writes and checks new proofs \\
 Lean package & Bundled & Step 4 \\
-Three audit reports & Bundled & Step 5 compares them with this paper \\
+Three audit reports & Bundled & Step 5 checks report values against Python constants \\
 $B_6$ formulas and proofs & Not bundled & The report stores digests of the direct formula and the cover proof \\
 Origin control formulas and proofs & Not bundled & The reports store outcomes only \\
 $B_7$ formula and cover proof & Parent release & Digest of the formula in the report \\
@@ -392,7 +392,7 @@ Audit driver & Not bundled & Not available to the reader \\
 \section{Conclusion and Discussion}
 \label{sec:conclusion}
 
-The bound $\chiS(B_5) \ge 10$ now has no unverified symmetry or dominance step. Its remaining trust base is the Lean kernel, \cakelpr{} and the byte comparison between the Lean definition and the archived formula. The controls show why this matters. Seven correct refutations on small balls are wrong as lower bounds, and no proof checker reports a fault.
+The bound $\chiS(B_5) \ge 10$ now has no unverified symmetry or dominance step. Its remaining trust base is the Lean kernel, \cakelpr{}, the byte comparison between the script's Python transcription and the archived formula, and agreement between that transcription and the Lean definition. The controls show why this matters. Seven correct refutations on small balls are wrong as lower bounds, and no proof checker reports a fault.
 
 The approach has a clear limit. Moving from $B_5$ to $B_6$ doubles the number of clauses, and the same split no longer finishes within minutes. A run on $B_6$ with a larger budget, a split on three central vertices, and a log for every case is the natural next step. For $B_7$, a pseudo-Boolean proof of the dominance and symmetry clauses is the more realistic route.
 
