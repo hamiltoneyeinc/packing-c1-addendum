@@ -318,7 +318,7 @@ The first pass failed on $B_5$ and $B_6$ because of the printed output. On $B_5$
 
 \paragraph{The ball $B_6$ with ten colors.} The direct formula for $B_6$ has 33,577 clauses. A single solver run did not finish within 240\,s. The split on the same two vertices gives 90 cases, and \cakelpr{} accepted the cover proof. Under a budget of 180\,s, only one case was verified (Table~\ref{tab:receipts}). The report counts 71 cases as timed out or skipped and gives no status for the other 18.
 
-The audit driver, which is not part of the archive, defines one further status: the solver reported a refutation, but \cakelpr{} did not return its acceptance line. By elimination, the 18 cases have this status. No log for single cases survives, so the reason is unknown, and we count these cases as unverified. The value $\chiS(B_6)=11$ in the parent release therefore still depends on the normalization lemma.
+The archived JSON report (\path{c1_audit/reports/c1_sym_audit_v2_report.json}) records aggregate counts of 1 verified, 0 satisfiable, and 71 timed out or skipped, leaving 18 of 90 cases without a separate recorded status or per-case proof-size breakdown. Because the unarchived audit driver defines one further status for cases where the solver reports a refutation that \cakelpr{} does not accept, those 18 cases are plausibly attributable to that unaccepted-proof branch, though the archived report itself leaves them unclassified. We therefore count all 18 as unverified, and the value $\chiS(B_6)=11$ in the parent release still depends on the normalization lemma.
 
 \paragraph{The ball $B_7$ with eleven colors.} The 507 dominance clauses and the 7,165 symmetry clauses rest on the normalization lemma. Pseudo-Boolean proof systems can certify such steps \citep{bogaerts2023dominance}. The tools \texttt{VeriPB} and \texttt{CakePB} were not available in the audit environment, and no such proof exists in the archive.
 
@@ -353,9 +353,9 @@ pdflatex c1_addendum && pdflatex c1_addendum
 \end{verbatim}
 }
 
-The script in step~3 exits with code 2 if \cakelpr{} or \texttt{CaDiCaL} is missing, so a missing tool cannot look like a pass. The recorded run used 323\,s of solver and checker time, which is at least 81\,s on four workers. The script passes the two memory flags to \cakelpr{} after the file names, while the audit driver and step~2 pass them first. If \cakelpr{} rejects the call in step~3, move the flags before the file names.
+The script in step~3 exits with code 2 if \cakelpr{} or \texttt{CaDiCaL} is missing, so a missing tool cannot look like a pass. The recorded run used 323.185\,s of summed solver and checker time, which is about 81\,s on four workers at ideal utilization. The script passes the two memory flags to \cakelpr{} after the file names, while the audit driver and step~2 pass them first. If \cakelpr{} rejects the call in step~3, move the flags before the file names.
 
-The figure script also audits the paper. It checks the three proof digests, both formulas, the clause counts for $B_5$, $B_6$ and $B_7$, the three reports, and the names, lines and axioms in Table~\ref{tab:lean}. It stops on any difference.
+The figure script runs four consistency checks before plotting: it compares a standalone Python transcription of the Lean formula definition byte for byte against the two archived $B_5$ DIMACS files, verifies the three bundled proof digests, checks the archived JSON reports against Python constants matching the manuscript tables, and reads the Lean theorem declarations and \path{AXIOM_AUDIT.txt} against Table~\ref{tab:lean} (it does not execute Lean or parse the LaTeX manuscript). It stops on any mismatch in those checked values.
 
 Some inputs of the audit are outside this archive. Table~\ref{tab:archive} states where each one is and how a reader can check it.
 
@@ -420,10 +420,10 @@ Positive controls & All six verified, with the v2 report as source & The v2 repo
 $B_7$ cover & Verified & The first report records a failed check (0.068\,s). The v2 report records acceptance (0.023\,s) and replaces it. \\
 Spatial tree & 0 missed, 0 extra & No archived file supports this for the 9,725 tree clauses. The claim is withdrawn. For colors 1 to 5 our count confirms 8,415. \\
 Solver option & \texttt{-{}-elim=false} also prints all literals & The archive covers only \texttt{-{}-modelalllits=true}. The same holds for the remark that every variable occurs in a clause. \\
-Hardware & 8 cores; about 1 minute on 4 cores & The report does not record cores. The recorded work needs at least 81\,s on four workers. \\
+Hardware & 8 cores; about 1 minute on 4 cores & The report does not record cores. Summed recorded work (323.185\,s) is about 81\,s on four workers at ideal utilization. \\
 Report paths & \path{c1_audit/} in the README & The reports are in \path{c1_audit/reports/}. \\
-Byte match & Stated without a script & The figure script now performs the comparison. \\
-Gastineau et al. & Wrong DOI; pages 331 to 354 & \doi{10.26493/1855-3974.436.178}, pages 321 to 344. \\
+Byte match & Stated without a script & The figure script compares its Python transcription of the Lean formula against the DIMACS files byte for byte. \\
+Gastineau et al. & Pages 331 to 354, no DOI & Added \doi{10.26493/1855-3974.436.178} and corrected pages to 321 to 344. \\
 \bottomrule
 \end{tabular}
 \caption{Corrections to the v1.1.1 manuscript and the v1.2.0 README. Each entry was checked against the reports, the proofs, the Lean sources or the audit driver. None of them changes a mathematical claim.}
@@ -434,7 +434,10 @@ Gastineau et al. & Wrong DOI; pages 331 to 354 & \doi{10.26493/1855-3974.436.178
 
 The source, proofs, reports and manuscript are at \url{https://github.com/hamiltoneyeinc/packing-c1-addendum}. Version~1.3.0 is assigned Zenodo DOI \doi{10.5281/zenodo.25334758}, and \doi{10.5281/zenodo.24596307} always resolves to the latest version. The code and the Lean package are under the MIT License (\path{LICENSE}). The proofs, the JSON reports and the manuscript are under the Creative Commons Attribution 4.0 International License, CC-BY-4.0 (\path{LICENSE-DATA}).
 
+{\small
+\setlength{\bibsep}{2pt}
 \bibliographystyle{plainnat}
 \bibliography{references}
+}
 
 \end{document}
