@@ -1,0 +1,440 @@
+\documentclass[11pt,letterpaper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[letterpaper,margin=1in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{fancyhdr}
+\usepackage[authoryear,round]{natbib}
+\usepackage{hyperref}
+
+\definecolor{linkblue}{HTML}{0071BC}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=linkblue,
+  citecolor=linkblue,
+  urlcolor=linkblue,
+  pdftitle={Symmetry-Free Verification of B5(k=9), Wrong-Origin Negative Controls, and Clause Provenance for Triangular-Grid Packing Lower Bounds},
+  pdfauthor={Christopher Hamilton},
+  pdfsubject={Version 1.3.0, doi:10.5281/zenodo.25334758}
+}
+\ifdefined\pdftrailerid\pdftrailerid{packing-c1-addendum-v1.3.0}\fi
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Symmetry-Free Verification of $B_5(k=9)$}
+\fancyhead[R]{\small C. Hamilton, v1.3.0}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\emergencystretch=2em
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.8}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.8}
+\setlength{\tabcolsep}{5pt}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\T}{\mathcal{T}}
+\newcommand{\chiS}{\chi_{S_2}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{doi:#1}}}
+\newcommand{\cakelpr}{\texttt{cake\_lpr}}
+\DeclareUrlCommand\lean{\urlstyle{tt}}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+\title{Symmetry-Free Verification of $B_5(k=9)$, Wrong-Origin Negative\\
+Controls, and Clause Provenance for Triangular-Grid\\
+Packing Lower Bounds}
+
+\author{Christopher Hamilton\\
+\small Independent Researcher\\
+\small ORCID \href{https://orcid.org/0009-0007-5367-8615}{0009-0007-5367-8615}\\
+\small \href{mailto:christopherhamiltonresearch@gmail.com}{\texttt{christopherhamiltonresearch@gmail.com}}}
+
+\date{December 17, 2026 (v1.3.0; first released November 27, 2026)\\[2pt]
+\small \doi{10.5281/zenodo.25334758}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+An $S_2$-packing coloring of the triangular lattice requires distinct vertices of color $i$ to lie at distance greater than $\max(1,i-1)$. Lower bounds for such colorings come from unsatisfiability proofs on finite balls $B_r$. Symmetry-breaking clauses in those formulas add assumptions that the proof checker does not verify. This paper removes the assumptions for $B_5$ and records where they remain. First, the direct formula for nine colors on $B_5$ has 819 variables and 16,699 clauses, with no symmetry-breaking or dominance clauses and no auxiliary variables. Splitting on the colors of two central vertices gives 72 cases. The verified checker \cakelpr{} accepted all 72 refutations and the proof that the cases are exhaustive, so $B_5$ needs at least ten colors. Second, ten audited Lean~4 theorems prove that the formula and the split are sound, and they reduce the bound to the 72 refutations. Third, controls on $B_2$, $B_3$ and $B_4$ show that fixing a color at the origin can turn a satisfiable formula into an unsatisfiable one. Fourth, an audit assigns all 32,190 clauses of the $B_7$ formula to five families. Two boundaries stay open. The symmetry-free run for ten colors on $B_6$ verified only 1 of 90 cases, and the dominance and symmetry clauses of $B_7$ have no machine-checked proof.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+
+The triangular lattice $\T$ has vertex set $\Z^2$ and distance
+\begin{equation}
+  \label{eq:dist}
+  d(u,v) = \max\bigl(|\Delta x|,\,|\Delta y|,\,|\Delta x + \Delta y|\bigr), \qquad (\Delta x,\Delta y) = u-v.
+\end{equation}
+Let $S_2 = (1,1,2,3,4,\dots)$, so that $s_1=s_2=1$ and $s_i = i-1$ for $i \ge 3$. Equivalently, $s_i = \max(1,i-1)$. An \emph{$S_2$-packing $k$-coloring} of a graph $G$ partitions $V(G)$ into classes $X_1,\dots,X_k$ such that distinct vertices of $X_i$ lie at distance strictly greater than $s_i$. The literature also calls it a $2$-quasi-packing coloring. The least such $k$ is $\chiS(G)$.
+
+Let $B_r$ be the closed ball of radius $r$ around the origin in $\T$. It has $3r^2+3r+1$ vertices. Distances inside the ball agree with \eqref{eq:dist}, because $B_r$ is an isometric subgraph of $\T$ \citep{hamilton2026parent}. A bound $\chiS(B_r) \ge k+1$ therefore implies $\chiS(\T) \ge k+1$. The parent release \texttt{triangular-grid-packing-certs} v1.0.0 \citep{hamilton2026parent} reports $\chiS(B_r) = 1,3,6,8,9,10,11,12$ for $r=0,\dots,7$ from such refutations.
+
+The parent refutations for $B_1$ to $B_4$ use direct formulas. Those for $B_5$, $B_6$ and $B_7$ use an optimized formula with auxiliary variables, symmetry-breaking clauses and dominance clauses. A proof checker certifies that the optimized formula is unsatisfiable. It does not certify that the formula keeps at least one coloring whenever a coloring exists. The parent release closes this gap with a pen-and-paper lemma, its corollary on unpinned finite-ball equisatisfiability for $6 \le k < 2r+1$. We call it the \emph{normalization lemma}.
+
+This addendum removes the normalization lemma from the bound for $B_5$ and audits the cases where it is still needed. Table~\ref{tab:tiers} assigns each result to the evidence that supports it, and the rest of the paper keeps these tiers apart.
+
+\begin{table}[!htbp]
+\centering
+\footnotesize
+\begin{tabular}{@{}L{3.6cm}L{7.3cm}L{4.7cm}@{}}
+\toprule
+Result & Exact scope & Evidence \\
+\midrule
+Formula soundness & Every $S_2$-packing $9$-coloring of $B_5$ satisfies the direct formula & Lean~4 kernel \\
+Exhaustive split & The 72 cases cover every assignment that satisfies the direct formula & Lean~4 kernel; \cakelpr{} on a bundled proof \\
+Conditional bound & If the 72 cases are unsatisfiable, $B_5$ has no $9$-coloring & Lean~4 kernel \\
+72 case refutations & All 72 cases of $B_5$ with $k=9$ & \cakelpr, archived report; proofs are regenerated by script \\
+Origin controls & 7 unsatisfiable pins on $B_2$, $B_3$, $B_4$ & \cakelpr, archived report \\
+$B_7$ clause families & 32,190 clauses in five families & Archived report; three families recounted here \\
+Positive controls & Optimized formula is satisfiable at six pairs $(r,k)$ & Checked colorings, archived report \\
+\midrule
+$B_6$, $k=10$, no symmetry & 1 of 90 cases verified & \textbf{Open} \\
+$B_7$, $k=11$, dominance and symmetry & Normalization lemma only & \textbf{Open}: no pseudo-Boolean proof \\
+\bottomrule
+\end{tabular}
+\caption{Evidence for every result. The rows above the middle rule are complete within their stated scope. The two rows below it are not complete, and this paper makes no claim that depends on them.}
+\label{tab:tiers}
+\end{table}
+
+\section{Direct Formula}
+\label{sec:direct}
+
+List the 91 vertices of $B_5$ in lexicographic order, $x$ first and then $y$, with indices $i=0,\dots,90$. The origin has index 45 and its neighbor $(1,0)$ has index 56. The Boolean variable $x_{i,c}$, numbered $9i+c$, states that vertex $i$ has color $c \in \{1,\dots,9\}$. The direct formula $F$ contains two kinds of clauses:
+\begin{align}
+  &x_{i,1} \lor x_{i,2} \lor \dots \lor x_{i,9} & &\text{for every vertex } i, \label{eq:color}\\
+  &\lnot x_{i,c} \lor \lnot x_{j,c} & &\text{for } i<j \text{ and every } c \text{ with } d(v_i,v_j) \le s_c. \label{eq:conflict}
+\end{align}
+
+\begin{proposition}
+\label{prop:direct}
+The formula $F$ is satisfiable if and only if $B_5$ has an $S_2$-packing $9$-coloring.
+\end{proposition}
+
+\begin{proof}
+A coloring satisfies \eqref{eq:color} and \eqref{eq:conflict} when $x_{i,c}$ is true exactly if vertex $i$ has color $c$. Conversely, given a satisfying assignment, choose for each vertex one color whose variable is true. Clauses \eqref{eq:conflict} then separate every color class as required.
+\end{proof}
+
+A lower bound needs only the first direction, and Section~\ref{sec:lean} proves that direction in Lean. No clause in $F$ breaks the dihedral symmetry $D_6$ of the ball or the exchange of colors 1 and 2. There are no dominance clauses and no auxiliary variables.
+
+Figure~\ref{fig:direct} shows the vertex order and the size of each conflict group. The 91 clauses \eqref{eq:color} and the 16,608 clauses \eqref{eq:conflict} give 16,699 clauses on 819 variables. The counts follow from the geometry. A color $c$ contributes one clause for each pair of vertices at distance at most $s_c$, so colors 1 and 2 contribute one clause for each of the 240 edges. The archived file is \path{c1_audit/proofs/C1_B5_k9_pure_direct.cnf}, with SHA-256 digest
+
+{\footnotesize\begin{center}\nolinkurl{a803771ad4c5d6304b261549645f2e93d2bd2171742196ee107336e6b47a0ab9}.\end{center}}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1_direct_formula.pdf}
+\caption{The direct formula for $B_5$ with nine colors. (a) The 91 vertices with their indices $i$, where $(1,0)$ points right and $(0,1)$ points up and to the right. Lines join vertices at distance 1. The two filled vertices, 45 at $(0,0)$ and 56 at $(1,0)$, carry the case split of Section~\ref{sec:cubes}. (b) Number of conflict clauses for each color, counted in the archived formula, with the distance threshold $s_c$ in parentheses.}
+\label{fig:direct}
+\end{figure}
+
+\section{Cube Proof}
+\label{sec:cubes}
+
+A single solver run on $F$ did not finish within its limit of 120\,s. We therefore use cube and conquer \citep{heule2012cube}: split the formula into cases, refute each case, and prove that the cases are exhaustive. The vertices $(0,0)$ and $(1,0)$ are adjacent, so no color can occur on both. This leaves $9 \cdot 8 = 72$ ordered pairs $(a,b)$ with $a \ne b$. The case $(a,b)$ is $F$ with the two unit clauses $x_{45,a}$ and $x_{56,b}$, which has 16,701 clauses.
+
+The \emph{cover formula} is $F$ with the 72 clauses $\lnot x_{45,a} \lor \lnot x_{56,b}$. It has 16,771 clauses. If it is unsatisfiable, then every satisfying assignment of $F$ satisfies one of the 72 cases.
+
+\begin{theorem}
+\label{thm:b5}
+There is no $S_2$-packing $9$-coloring of $B_5$. Hence $\chiS(B_5) \ge 10$, and this bound does not depend on the normalization lemma.
+\end{theorem}
+
+\begin{proof}
+The solver \texttt{CaDiCaL}~3.1.0 \citep{biere2024cadical} refuted all 72 cases and wrote binary LRAT proofs. The verified checker \cakelpr{} \citep{tan2021cakelpr} returned \texttt{s VERIFIED UNSAT} on every one. It returned the same answer on the bundled proof of the cover formula. So $F$ is unsatisfiable, and Proposition~\ref{prop:direct} excludes a $9$-coloring. A coloring with fewer colors is also a $9$-coloring with empty classes, so it is excluded as well.
+\end{proof}
+
+Table~\ref{tab:receipts} gives the recorded measurements, next to those of the incomplete run on $B_6$ that Section~\ref{sec:open} discusses. The solver time and the checking time are sums over the cases, and the elapsed time reflects parallel work. The report does not record the number of cores. The audit driver requested eight workers, which agrees with the ratio of summed time to elapsed time.
+
+\begin{table}[!htbp]
+\centering
+\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Quantity & $B_5$, $k=9$ & $B_6$, $k=10$ \\
+\midrule
+Vertices & 91 & 127 \\
+Variables & 819 & 1,270 \\
+Clauses of the direct formula & 16,699 & 33,577 \\
+Cover proof, accepted by \cakelpr{} (bytes) & 13,426 & 19,419 \\
+\midrule
+Cases & 72 & 90 \\
+Cases verified unsatisfiable & 72 & 1 \\
+Cases found satisfiable & 0 & 0 \\
+Cases timed out or skipped & 0 & 71 \\
+Cases with no other recorded status & 0 & 18 \\
+\midrule
+Summed solver time (s) & 230.435 & 1,433.954 \\
+Summed \cakelpr{} time (s) & 92.750 & 33.246 \\
+Longest solver run (s) & 30.877 & 45.029 \\
+Elapsed time (s) & 42.451 & 185.002 \\
+Total size of the case proofs (bytes) & 1,669,098,520 & 1,334,709,603 \\
+\bottomrule
+\end{tabular}
+\caption{Symmetry-free runs, from \texttt{c1\_sym\_audit\_v2\_report.json}. The run on $B_5$ is complete. The run on $B_6$ is not complete and gives no bound. Its 18 cases without a recorded status are the remainder $90-1-0-71$.}
+\label{tab:receipts}
+\end{table}
+
+The case proofs total 1.669\,GB and are not part of the archive. The script \path{c1_audit/reproduce_b5_72leaves.py} rebuilds the 72 cases from the archived formula, solves them again and passes each proof to \cakelpr. The archive bundles the direct formula, the cover formula and the cover proof.
+
+\section{Lean Package}
+\label{sec:lean}
+
+The directory \path{lean/} holds a Lean~4 \citep{demoura2021lean4} package for toolchain v4.33.1. It uses only \texttt{Init} and \texttt{Std}, without Mathlib, and it contains no \texttt{sorry} and no \lean{native_decide}. Table~\ref{tab:lean} lists its ten audited theorems. Seven depend on the standard axioms \texttt{propext} and \texttt{Quot.sound}. The other three also depend on \texttt{Classical.choice}.
+
+\begin{table}[!htbp]
+\centering
+\footnotesize
+\begin{tabular}{@{}L{5.35cm}lcL{5.9cm}@{}}
+\toprule
+Theorem & Location & Axioms & Statement \\
+\midrule
+\lean{mem_intRange} & \lean{Direct.lean:23} & P, Q & The list of integers is $[-R,R]$ \\
+\lean{mem_triBall} & \lean{Direct.lean:36} & P, Q & The vertex list is the ball of radius $R$ \\
+\lean{validBallColoring_satisfies_cnf} & \lean{Direct.lean:64} & P, Q & A valid coloring satisfies the direct formula, for all $R$, thresholds and $k$ \\
+\lean{directCNF_colorClause} & \lean{Direct.lean:112} & P, Q & Each clause \eqref{eq:color} is in the formula \\
+\lean{directCNF_distanceClause} & \lean{Direct.lean:118} & P, Q & Each clause \eqref{eq:conflict} is in the formula \\
+\midrule
+\lean{cover_split_unsat_sound} & \lean{Cover.lean:14} & P, C, Q & If the cover and all cases are unsatisfiable, so is the formula \\
+\lean{b5_k9_direct_sound} & \lean{Cover.lean:59} & P, Q & A $9$-coloring of $B_5$ satisfies $F$ \\
+\lean{b5_k9_cover_tautology_unsat} & \lean{Cover.lean:64} & P, Q & The cover formula is unsatisfiable \\
+\lean{b5_k9_direct_unsat_of_leaves} & \lean{Cover.lean:98} & P, C, Q & If the 72 cases are unsatisfiable, so is $F$ \\
+\lean{b5_k9_no_coloring_of_leaves} & \lean{Cover.lean:102} & P, C, Q & If the 72 cases are unsatisfiable, $B_5$ has no $9$-coloring \\
+\bottomrule
+\end{tabular}
+\caption{The ten audited theorems in the namespace \texttt{PackingC1Certs}, with axioms from \texttt{AXIOM\_AUDIT.txt}. P is \texttt{propext}, C is \texttt{Classical.choice} and Q is \texttt{Quot.sound}.}
+\label{tab:lean}
+\end{table}
+
+The last theorem states the bound with an explicit premise:
+\begin{verbatim}
+theorem b5_k9_no_coloring_of_leaves
+    (h : forall c in b5_k9_cubes, (b5_k9_direct ++ cubeUnits c).Unsat) :
+    not (exists color, IsBallColoring 5 distS2 9 color)
+\end{verbatim}
+We write the logical symbols in words here. Lean does not check the 72 premises. They come from \cakelpr{}, so Theorem~\ref{thm:b5} rests on the Lean kernel, on \cakelpr{} and on the match between the formulas that the two tools read.
+
+That match is checkable. Lean numbers the variables from 0 and the archived files number them from 1, so the Lean variable $9i+c$ with $0 \le c \le 8$ is the DIMACS variable $9i+c+1$. The figure script rebuilds both archived formulas from the clause order of the Lean definition and compares them with the archive byte for byte. This comparison is a Python check outside the Lean kernel.
+
+A stock LRAT replay of the cover proof did not complete in the Lean kernel. The package therefore proves the cover theorem directly. Any assignment that satisfies $F$ makes some color $a$ true at vertex 45 and some color $b$ true at vertex 56. The two vertices are at distance 1, so $a \ne b$, and the pair $(a,b)$ violates one of the 72 added clauses.
+
+\section{Origin Pin Controls}
+\label{sec:pins}
+
+On the infinite lattice, one may fix a color $p$ at the origin. Translate a vertex of color $p$ to the origin, or recolor the origin if $p$ is unused. A finite ball is not vertex-transitive, and the translation argument fails. A proof checker cannot detect this error, because the pinned formula can be genuinely unsatisfiable while the ball has a coloring.
+
+We tested the effect on three balls for which a coloring exists. For each ball, the audit found a coloring of the unpinned formula and verified it separately. It then fixed each color in turn at the origin. Figure~\ref{fig:controls}(a) shows the 23 outcomes. Seven pins give an unsatisfiable formula, and \cakelpr{} accepted all seven refutations:
+\begin{itemize}
+  \item $B_2$ (19 vertices, $k=6$): pins 3, 4, 5 and 6 are unsatisfiable. Every $6$-coloring therefore has color 1 or 2 at the origin.
+  \item $B_3$ (37 vertices, $k=8$): pin 4 is unsatisfiable.
+  \item $B_4$ (61 vertices, $k=9$): pins 5 and 6 are unsatisfiable.
+\end{itemize}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig2_controls_and_provenance.pdf}
+\caption{Origin pins and added clauses. (a) Outcome when one color is fixed at the origin of a ball that has an unpinned coloring. Each unsatisfiable outcome is a correct refutation of the pinned formula but a spurious lower bound for the ball. (b) The five clause families of the optimized $B_7$ formula with eleven colors. The families marked ``Needs the lemma'' remove valid colorings, and the normalization lemma justifies them.}
+\label{fig:controls}
+\end{figure}
+
+Each of these refutations is correct for its pinned formula and wrong as a lower bound. For example, the pin $c(0,0)=4$ on $B_3$ would suggest $\chiS(B_3) \ge 9$, although the true value is 8. The risk arises when a technique for infinite lattices, such as those of \citet{gastineau2015subdivision} and \citet{korze2018packing}, is adapted to a finite ball. The direct formula of Section~\ref{sec:direct} has no pin and avoids it.
+
+\section{Clause Provenance}
+\label{sec:provenance}
+
+The bound $\chiS(B_7) \ge 12$ in the parent release uses the optimized formula \path{base_B7_k11_unpinned.cnf}, with 6,375 variables and 32,190 clauses. Its SHA-256 digest begins with \texttt{7d82c6e641f80deb}. The checker \cakelpr{} accepted the proof of its cover formula in 0.023\,s. This section records where each clause comes from and which clauses need the normalization lemma.
+
+\subsection{Clause Families}
+
+Table~\ref{tab:families} splits the formula into five families, whose sizes add up to 32,190. Figure~\ref{fig:controls}(b) shows the proportions. The audit obtained the sizes by running the functions of the encoder one at a time and counting their output. It did not match the clauses of each family against the archived file.
+
+\begin{table}[!htbp]
+\centering
+\footnotesize
+\begin{tabular}{@{}L{4.6cm}rL{8.9cm}@{}}
+\toprule
+Family & Clauses & Independent count in this version \\
+\midrule
+Domain and triangle & 6,378 & Confirmed: $36 \cdot 169$ domain clauses and one for each of the 294 unit triangles \\
+Direct conflicts, colors 1 to 5 & 8,415 & Confirmed: every pair within the threshold, $462+462+1{,}299+2{,}427+3{,}765$ \\
+Spatial tree, colors 6 to 11 & 9,725 & Not recounted; replaces 53,040 direct conflicts \\
+Dominance, colors 1 to 3 & 507 & Confirmed: $3 \cdot 169$, one clause for each vertex and color \\
+$D_6 \times \Z_2$ symmetry breaking & 7,165 & Not recounted; the 79 unit clauses in it are confirmed as $91-12$ \\
+\midrule
+Total & 32,190 & Sum of the five rows \\
+\bottomrule
+\end{tabular}
+\caption{Clause families of the optimized $B_7$ formula with eleven colors. Section~\ref{sec:provenance} explains the first three, which state the coloring constraints, and the last two, which need the normalization lemma.}
+\label{tab:families}
+\end{table}
+
+The first three families express the coloring problem. A triangle clause is implied, because colors 1 and 2 cannot cover three mutually adjacent vertices. The spatial tree replaces pairwise conflicts for large thresholds with clauses on auxiliary variables for groups of vertices.
+
+The last two families remove valid colorings. The dominance clauses keep only colorings in which no single vertex can be recolored to color 1, 2 or 3 so that the sum $\Phi = \sum_v \max(c(v),2)$ decreases. The symmetry clauses keep only selected representatives under $D_6$ and the exchange of colors 1 and 2. The 79 unit clauses forbid color 11 on part of the central ball $B_5$. That ball has 91 vertices in 12 orbits under $D_6$, and color 11 may occupy only one representative of each orbit.
+
+An earlier report compares the $B_7$ file directly with the direct formula, which has 1,859 variables and 61,624 clauses. It lists 57,281 direct clauses that are absent from the file and 27,842 extra clauses. These numbers do not measure missing constraints, because the two formulas number the vertices differently.
+
+\subsection{Positive Controls}
+
+Added clauses could make a satisfiable formula unsatisfiable. The audit therefore ran the same encoder at six pairs $(r,k)$ for which a coloring exists. Table~\ref{tab:controls} shows that all six formulas are satisfiable. These controls test the encoder at six points. They do not prove the normalization lemma.
+
+\begin{table}[!htbp]
+\centering
+\small
+\begin{tabular}{@{}lrrcc@{}}
+\toprule
+Ball & Colors $k$ & Variables & First pass & All literals printed \\
+\midrule
+$B_1$ & 3 & 155 & Verified & Verified \\
+$B_2$ & 6 & 824 & Verified & Verified \\
+$B_3$ & 8 & 1,789 & Verified & Verified \\
+$B_4$ & 9 & 2,652 & Verified & Verified \\
+$B_5$ & 10 & 3,587 & Not verified & Verified \\
+$B_6$ & 11 & 5,338 & Not verified & Verified \\
+\bottomrule
+\end{tabular}
+\caption{Positive controls for the optimized encoder. The solver found every formula satisfiable. The last two columns state whether a valid coloring was read from the solver output, first with default settings and then with every literal printed. The sources are \texttt{c1\_sym\_audit\_v2\_report.json} and \texttt{equisat\_verify.json}.}
+\label{tab:controls}
+\end{table}
+
+The first pass failed on $B_5$ and $B_6$ because of the printed output. On $B_5$ with ten colors, \texttt{CaDiCaL}~3.1.0 printed 2,509 of 3,587 literals under its default setting \texttt{-{}-modelalllits=false}. It omitted 1,078 variables removed by bounded variable elimination. Setting all of them to false leaves 67 clauses unsatisfied, and setting all of them to true leaves 1,522. With \texttt{-{}-modelalllits=true} the solver printed all 3,587 literals and no clause was unsatisfied. This concerns only the printed satisfying assignment. An unsatisfiability result rests on an LRAT proof that \cakelpr{} checks against the input formula, so it is not affected.
+
+\section{Open Boundaries}
+\label{sec:open}
+
+\paragraph{The ball $B_6$ with ten colors.} The direct formula for $B_6$ has 33,577 clauses. A single solver run did not finish within 240\,s. The split on the same two vertices gives 90 cases, and \cakelpr{} accepted the cover proof. Under a budget of 180\,s, only one case was verified (Table~\ref{tab:receipts}). The report counts 71 cases as timed out or skipped and gives no status for the other 18.
+
+The audit driver, which is not part of the archive, defines one further status: the solver reported a refutation, but \cakelpr{} did not return its acceptance line. By elimination, the 18 cases have this status. No log for single cases survives, so the reason is unknown, and we count these cases as unverified. The value $\chiS(B_6)=11$ in the parent release therefore still depends on the normalization lemma.
+
+\paragraph{The ball $B_7$ with eleven colors.} The 507 dominance clauses and the 7,165 symmetry clauses rest on the normalization lemma. Pseudo-Boolean proof systems can certify such steps \citep{bogaerts2023dominance}. The tools \texttt{VeriPB} and \texttt{CakePB} were not available in the audit environment, and no such proof exists in the archive.
+
+\section{Reproducibility}
+\label{sec:repro}
+
+Run the commands from the repository root. Steps 1, 4 and 5 need no solver. Step~2 needs \cakelpr, and step~3 also needs \texttt{CaDiCaL}.
+
+{\small
+\begin{verbatim}
+# 1. File digests, pinned hashes and the 72 cases (standard library only)
+sha256sum -c --strict SHA256SUMS
+python3 c1_audit/reproduce_b5_72leaves.py --hashes-only
+
+# 2. Cover proof, checked directly with cake_lpr
+cake_lpr --CML_HEAP_SIZE=1536 --CML_STACK_SIZE=256 \
+  c1_audit/proofs/C1_B5_k9_pure_cover.cnf \
+  c1_audit/proofs/C1_B5_k9_pure_cover.blrat
+
+# 3. All 72 cases, solved again and checked
+python3 c1_audit/reproduce_b5_72leaves.py --full --jobs 4 \
+  --cadical /path/to/cadical --cake-lpr /path/to/cake_lpr
+
+# 4. Lean build and axiom audit
+(cd lean && lake build && lake env lean AxiomAudit.lean)
+
+# 5. Figures and manuscript
+python3 paper/make_figures.py
+cd paper && export SOURCE_DATE_EPOCH=1797465600
+pdflatex c1_addendum && bibtex c1_addendum
+pdflatex c1_addendum && pdflatex c1_addendum
+\end{verbatim}
+}
+
+The script in step~3 exits with code 2 if \cakelpr{} or \texttt{CaDiCaL} is missing, so a missing tool cannot look like a pass. The recorded run used 323\,s of solver and checker time, which is at least 81\,s on four workers. The script passes the two memory flags to \cakelpr{} after the file names, while the audit driver and step~2 pass them first. If \cakelpr{} rejects the call in step~3, move the flags before the file names.
+
+The figure script also audits the paper. It checks the three proof digests, both formulas, the clause counts for $B_5$, $B_6$ and $B_7$, the three reports, and the names, lines and axioms in Table~\ref{tab:lean}. It stops on any difference.
+
+Some inputs of the audit are outside this archive. Table~\ref{tab:archive} states where each one is and how a reader can check it.
+
+\begin{table}[!htbp]
+\centering
+\footnotesize
+\begin{tabular}{@{}L{5.2cm}L{3.0cm}L{7.4cm}@{}}
+\toprule
+Item & Location & How to check it \\
+\midrule
+$B_5$ direct formula, cover formula, cover proof & Bundled & Digests in step 1, proof in step 2 \\
+72 case proofs for $B_5$ & Not bundled & Step 3 writes and checks new proofs \\
+Lean package & Bundled & Step 4 \\
+Three audit reports & Bundled & Step 5 compares them with this paper \\
+$B_6$ formulas and proofs & Not bundled & The report stores digests of the direct formula and the cover proof \\
+Origin control formulas and proofs & Not bundled & The reports store outcomes only \\
+$B_7$ formula and cover proof & Parent release & Digest of the formula in the report \\
+Audit driver & Not bundled & Not available to the reader \\
+\bottomrule
+\end{tabular}
+\caption{Location of every input of the audit. For the $B_6$ files and the origin controls, the reports are the only public record.}
+\label{tab:archive}
+\end{table}
+
+\section{Related Work}
+\label{sec:related}
+
+\paragraph{Packing colorings.} \citet{goddard2008broadcast} introduced packing colorings under the name of broadcast colorings, and \citet{bresar2020survey} survey the area. \citet{gastineau2015subdivision} studied $S$-packing colorings of lattices. \citet{korze2018packing} and \citet{korze2019heuristic} studied $(d,n)$-packing colorings of infinite lattices. For the quasi-packing sequence $S_2$ on the triangular lattice, \citet{grochowski2025partial} proved $11 \le \chiS(\T) \le 33$. \citet{han2025improved} reported $14 \le \chiS(\T) \le 25$ from solver runs without certificates. The parent release gives a certified lower bound of 13 and an upper bound of 18 \citep{hamilton2026parent}. The present paper does not change these bounds.
+
+\paragraph{Certified satisfiability proofs.} \citet{subercaseaux2023packing} determined the packing chromatic number of the infinite square grid with a large solver computation, and their work shows how much an optimized encoding matters. The LRAT format \citep{cruz2017efficient} makes solver output checkable by small verified programs such as \cakelpr{} \citep{tan2021cakelpr}. These tools certify the formula, not the encoding. We address the encoding by removing the optimizations for $B_5$ and by proving the direct encoding sound in Lean.
+
+\paragraph{Symmetry and dominance.} \citet{bogaerts2023dominance} certify symmetry breaking and dominance inside a pseudo-Boolean proof system. Their method would replace the normalization lemma for $B_6$ and $B_7$ without giving up the optimized formula. Our approach for $B_5$ avoids the lemma but needs a formula that is small enough to solve without it.
+
+\section{Conclusion and Discussion}
+\label{sec:conclusion}
+
+The bound $\chiS(B_5) \ge 10$ now has no unverified symmetry or dominance step. Its remaining trust base is the Lean kernel, \cakelpr{} and the byte comparison between the Lean definition and the archived formula. The controls show why this matters. Seven correct refutations on small balls are wrong as lower bounds, and no proof checker reports a fault.
+
+The approach has a clear limit. Moving from $B_5$ to $B_6$ doubles the number of clauses, and the same split no longer finishes within minutes. A run on $B_6$ with a larger budget, a split on three central vertices, and a log for every case is the natural next step. For $B_7$, a pseudo-Boolean proof of the dominance and symmetry clauses is the more realistic route.
+
+\section*{Version History}
+
+Table~\ref{tab:changes} lists the corrections in this version. No theorem, proof file or report changed.
+
+\begin{itemize}
+  \item \textbf{v1.3.0} (December 17, 2026), \doi{10.5281/zenodo.25334758}. Revised manuscript with two vector figures, the figure script, the Lean results and the corrections below.
+  \item \textbf{v1.2.0} (November 30, 2026), \doi{10.5281/zenodo.24755032}. Added the Lean package. The manuscript was still the v1.1.1 text.
+  \item \textbf{v1.1.1} (November 27, 2026), \doi{10.5281/zenodo.24598982}. Second release of the addendum.
+  \item \textbf{v1.1.0} (November 27, 2026), \doi{10.5281/zenodo.24596308}. First release.
+\end{itemize}
+
+\begin{table}[!htbp]
+\centering
+\footnotesize
+\begin{tabular}{@{}L{2.5cm}L{5.0cm}L{8.1cm}@{}}
+\toprule
+Topic & Earlier text & Correction in v1.3.0 \\
+\midrule
+$B_6$ case status & 71 timed out, 18 not attempted & The report counts 71 as timed out \emph{or skipped} and gives no status for the other 18. At most 31 runs of the full 45\,s fit into the recorded solver time. Still 1 of 90 verified. \\
+$B_6$ proof size & 1.335\,GB for one verified case & This is the total over all cases for which the solver reported a refutation. \\
+Positive controls & All six verified, with the v2 report as source & The v2 report marks $B_5$ and $B_6$ as not verified. The file \path{equisat_verify.json} verifies all six. \\
+$B_7$ cover & Verified & The first report records a failed check (0.068\,s). The v2 report records acceptance (0.023\,s) and replaces it. \\
+Spatial tree & 0 missed, 0 extra & No archived file supports this for the 9,725 tree clauses. The claim is withdrawn. For colors 1 to 5 our count confirms 8,415. \\
+Solver option & \texttt{-{}-elim=false} also prints all literals & The archive covers only \texttt{-{}-modelalllits=true}. The same holds for the remark that every variable occurs in a clause. \\
+Hardware & 8 cores; about 1 minute on 4 cores & The report does not record cores. The recorded work needs at least 81\,s on four workers. \\
+Report paths & \path{c1_audit/} in the README & The reports are in \path{c1_audit/reports/}. \\
+Byte match & Stated without a script & The figure script now performs the comparison. \\
+Gastineau et al. & Wrong DOI; pages 331 to 354 & \doi{10.26493/1855-3974.436.178}, pages 321 to 344. \\
+\bottomrule
+\end{tabular}
+\caption{Corrections to the v1.1.1 manuscript and the v1.2.0 README. Each entry was checked against the reports, the proofs, the Lean sources or the audit driver. None of them changes a mathematical claim.}
+\label{tab:changes}
+\end{table}
+
+\section*{Availability}
+
+The source, proofs, reports and manuscript are at \url{https://github.com/hamiltoneyeinc/packing-c1-addendum}. Version~1.3.0 is assigned Zenodo DOI \doi{10.5281/zenodo.25334758}, and \doi{10.5281/zenodo.24596307} always resolves to the latest version. The code and the Lean package are under the MIT License (\path{LICENSE}). The proofs, the JSON reports and the manuscript are under the Creative Commons Attribution 4.0 International License, CC-BY-4.0 (\path{LICENSE-DATA}).
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}

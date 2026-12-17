@@ -1,20 +1,22 @@
 cff-version: 1.2.0
 type: software
-message: "If you use this symmetry-free proof addendum or replay script, please cite this release."
-title: "Triangular-Grid Packing Coloring v1.1.1 Symmetry-Free Audit Addendum"
+message: "Mixed-license release: code and Lean 4 package are MIT; proofs, JSON reports, and manuscript are CC-BY-4.0. Please cite this release and its Zenodo DOI."
+title: "Symmetry-Free Verification of B_5(k=9), Wrong-Origin Negative Controls, and Clause Provenance for Triangular-Grid Packing Lower Bounds"
 authors:
   - family-names: Hamilton
     given-names: Christopher
+    orcid: "https://orcid.org/0009-0007-5367-8615"
     email: christopherhamiltonresearch@gmail.com
     affiliation: "Independent Researcher"
-date-released: 2026-11-30
-version: "1.2.0"
-doi: "10.5281/zenodo.24596307"
+date-released: 2026-12-17
+version: "1.3.0"
+doi: "10.5281/zenodo.25334758"
 repository-code: "https://github.com/hamiltoneyeinc/packing-c1-addendum"
-url: "https://doi.org/10.5281/zenodo.24596307"
-license: MIT
-license-url: "https://opensource.org/licenses/MIT"
-abstract: "Symmetry-free 72-leaf cake_lpr proof of B5(k=9) for 2-quasi-packing colorings S_2=(1,1,2,3,4,...), wrong-origin-pin negative controls, and clause-provenance audit supplementing triangular-grid-packing-certs v1.0.0 (10.5281/zenodo.24570796)."
+url: "https://doi.org/10.5281/zenodo.25334758"
+license:
+  - MIT
+  - CC-BY-4.0
+abstract: "An S_2-packing coloring of the triangular lattice requires distinct vertices of color i to lie at distance greater than max(1,i-1). Lower bounds for such colorings come from unsatisfiability proofs on finite balls B_r. Symmetry-breaking clauses in those formulas add assumptions that the proof checker does not verify. This paper removes the assumptions for B_5 and records where they remain. First, the direct formula for nine colors on B_5 has 819 variables and 16,699 clauses, with no symmetry-breaking or dominance clauses and no auxiliary variables. Splitting on the colors of two central vertices gives 72 cases. The verified checker cake_lpr accepted all 72 refutations and the proof that the cases are exhaustive, so B_5 needs at least ten colors. Second, ten audited Lean 4 theorems prove that the formula and the split are sound, and they reduce the bound to the 72 refutations. Third, controls on B_2, B_3 and B_4 show that fixing a color at the origin can turn a satisfiable formula into an unsatisfiable one. Fourth, an audit assigns all 32,190 clauses of the B_7 formula to five families. Two boundaries stay open. The symmetry-free run for ten colors on B_6 verified only 1 of 90 cases, and the dominance and symmetry clauses of B_7 have no machine-checked proof."
 keywords:
   - packing coloring
   - 2-quasi-packing
@@ -22,3 +24,5 @@ keywords:
   - cake_lpr
   - LRAT
   - SAT solving
+  - Lean 4
+  - symmetry breaking
